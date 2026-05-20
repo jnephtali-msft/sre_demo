@@ -1,0 +1,17 @@
+{
+  "name": "sre-demo-app",
+  "version": "1.2.0",
+  "description": "Demo HTTP service for SRE Agent walkthroughs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"no tests yet\" && exit 0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "applicationinsights": "^2.9.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
