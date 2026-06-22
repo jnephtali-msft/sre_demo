@@ -8,7 +8,7 @@ param environmentName string = 'sre-demo-cae'
 param appName string = 'sre-demo-app'
 
 @description('Container image to deploy')
-param image string = 'ghcr.io/jnephtali/sre-demo-app:latest'
+param image string = 'ghcr.io/jnephtali-msft/sre_demo:latest'
 
 @description('Revision suffix (typically the short git SHA)')
 param revisionSuffix string

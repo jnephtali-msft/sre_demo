@@ -6,8 +6,9 @@ on:
   workflow_dispatch:
 
 env:
-  RG: sre-agent-demo-rg
+  RG: sre-agent-demo-cc-rg
   APP: sre-demo-app
+  SUBSCRIPTION: ME-jnephtali-1
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
@@ -55,6 +56,9 @@ jobs:
         uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Set subscription
+        run: az account set --subscription "${{ env.SUBSCRIPTION }}"
 
       - name: Deploy Container App revision
         run: |
