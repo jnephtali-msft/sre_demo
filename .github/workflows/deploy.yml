@@ -49,6 +49,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v4
 
@@ -66,7 +69,10 @@ jobs:
             --resource-group ${{ env.RG }} \
             --template-file infra/containerapp.bicep \
             --parameters image=${{ needs.build.outputs.image }} \
-                         revisionSuffix=git-${{ needs.build.outputs.sha }}
+                         revisionSuffix=git-${{ needs.build.outputs.sha }} \
+                         registryServer=${{ env.REGISTRY }} \
+                         registryUsername=${{ github.actor }} \
+                         registryPassword=${{ secrets.GITHUB_TOKEN }}
 
       - name: Smoke test
         run: |

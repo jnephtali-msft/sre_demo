@@ -16,6 +16,18 @@ param revisionSuffix string
 @description('Azure region')
 param location string = resourceGroup().location
 
+@description('Container registry server (e.g. ghcr.io)')
+param registryServer string = 'ghcr.io'
+
+@description('Registry username for pulling the image')
+param registryUsername string = ''
+
+@description('Registry password / token for pulling the image. Leave empty for public images.')
+@secure()
+param registryPassword string = ''
+
+var useRegistryAuth = !empty(registryPassword)
+
 resource environment 'Microsoft.App/managedEnvironments@2024-03-01' existing = {
   name: environmentName
 }
@@ -27,6 +39,19 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
     managedEnvironmentId: environment.id
     configuration: {
       activeRevisionsMode: 'Multiple'
+      secrets: useRegistryAuth ? [
+        {
+          name: 'registry-password'
+          value: registryPassword
+        }
+      ] : []
+      registries: useRegistryAuth ? [
+        {
+          server: registryServer
+          username: registryUsername
+          passwordSecretRef: 'registry-password'
+        }
+      ] : []
       ingress: {
         external: true
         targetPort: 8080
